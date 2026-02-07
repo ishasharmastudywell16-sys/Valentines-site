@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #a445b2, #ff5f9e);
+  color: white;
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-top: 15px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 32px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: #ffebf7;
+  color: #b0005c;
+}
+
+#noBtn {
+  background: #4b004b;
+  color: white;
+}
+
+/* YES grows when hovering near NO */
+#noBtn:hover ~ #yesBtn {
+  transform: scale(1.3);
+  padding: 20px 45px;
+}
+
+/* Floating flowers */
+.flower {
+  position: absolute;
+  font-size: 22px;
+  animation: float 10s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+/* Hearts burst */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: burst 2s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+}
+
+/* Love page */
+.love h1 {
+  font-size: 2.2rem;
+}
+
+.love h2 {
+  font-size: 1.3rem;
+}
+
+/* Mute Button */
+#muteBtn {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  padding: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="introMusic" loop>
+  <source src="intro-music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="loveMusic" loop>
+  <source src="love-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="muteBtn">🔊</div>
+
+<script>
+const introMusic = document.getElementById("introMusic");
+const loveMusic = document.getElementById("loveMusic");
+const muteBtn = document.getElementById("muteBtn");
+let muted = false;
+
+function fadeIn(audio) {
+  audio.volume = 0;
+  audio.play();
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 0.6) {
+      v += 0.05;
+      audio.volume = v;
+    } else clearInterval(fade);
+  }, 200);
+}
+
+function startIntroMusic() {
+  if (introMusic.paused) fadeIn(introMusic);
+}
+
+function switchToLoveMusic() {
+  introMusic.pause();
+  loveMusic.currentTime = 0;
+  fadeIn(loveMusic);
+}
+
+muteBtn.onclick = () => {
+  muted = !muted;
+  introMusic.muted = muted;
+  loveMusic.muted = muted;
+  muteBtn.innerText = muted ? "🔇" : "🔊";
+};
+</script>
+
+<!-- Floating Flowers -->
+<script>
+const flowers = ["🌸","🌺","🌼","🌷","💐"];
+for (let i = 0; i < 25; i++) {
+  const f = document.createElement("div");
+  f.className = "flower";
+  f.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.animationDuration = 6 + Math.random() * 6 + "s";
+  document.body.appendChild(f);
+}
+</script>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+  <h1>Hey, Do you love me? 🤨</h1>
+  <div class="buttons">
+    <button id="noBtn" onclick="startIntroMusic()">NO</button>
+    <button id="yesBtn" onclick="startIntroMusic()">YES</button>
+  </div>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2">
+  <h1>How dare you huh?????!!!!!!! 😡💔</h1>
+  <button onclick="startIntroMusic(); goBack()">Try again</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen love" id="screen3">
+  <h1>GOOD BOY 💋✨❤️</h1>
+  <h2>
+    HAPPY VALENTINE’S WEEK MY LOVE ❤️✨😭<br>
+    BE MINEEE ONLYYY!!!!!
+  </h2>
+</div>
+
+<script>
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const screen3 = document.getElementById("screen3");
+
+document.getElementById("noBtn").onclick = () => {
+  startIntroMusic();
+  screen1.classList.remove("active");
+  screen2.classList.add("active");
+};
+
+document.getElementById("yesBtn").onclick = () => {
+  startIntroMusic();
+  switchToLoveMusic();
+  screen1.classList.remove("active");
+  screen3.classList.add("active");
+  burstHearts();
+};
+
+function goBack() {
+  screen2.classList.remove("active");
+  screen1.classList.add("active");
+}
+
+function burstHearts() {
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
